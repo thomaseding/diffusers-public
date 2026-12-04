@@ -2190,6 +2190,8 @@ def main():
     if use_nf4:
         defaults.append(f"--bnb_quantization_config_path={script_dir / 'my_krea2_nf4_config.json'}")
 
+    # DreamBoothDataset reads the module-level `args` (as upstream, where `__main__` defines it).
+    global args
     args = parse_args(defaults + sys.argv[1:])
     train_main(args)
 
